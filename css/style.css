@@ -1958,12 +1958,18 @@ html[data-theme="light"] .contrib-label {
   .sidebar-right {
     display: flex;
     flex-direction: column;
+    align-items: stretch;
+    width: 100%;
     position: static;
     border-left: 0;
     border-right: 0;
     border-top: 1px solid var(--border);
     padding: 24px 16px calc(84px + env(safe-area-inset-bottom, 0px));
     gap: 28px;
+  }
+
+  .sidebar-right > * {
+    width: 100%;
   }
 
   .sidebar-section--divided {
