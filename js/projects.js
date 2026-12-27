@@ -10,7 +10,7 @@
 
   const GITHUB_USERNAME = "Ryan-Ademaputra";
   const REPOS_API_URL = `https://api.github.com/users/${GITHUB_USERNAME}/repos?sort=pushed&direction=desc&per_page=30&type=owner`;
-  const CACHE_KEY = "nayr_github_projects_v4";
+  const CACHE_KEY = "nayr_github_projects_v5";
   const CACHE_TTL_MS = 10 * 60 * 1000; // 10 minutes
 
   // Repositories intentionally excluded from the Projects feed
@@ -174,8 +174,8 @@
       title: "Log Cleaner CLI",
       pinned: false,
       isPrivate: false,
-      categoryKey: "learning",
-      categoryLabel: "Learning",
+      categoryKey: "mini",
+      categoryLabel: "Mini",
       date: "Dec 2026",
       datetime: "2026-12",
       description:
@@ -184,7 +184,7 @@
       cardLinkUrl:
         "https://github.com/Ryan-Ademaputra/Learning/tree/main/Machine-Learning/01-python-fundamentals/proyek-akhir/log_cleaner.py",
       modal: {
-        status: "Learning · Python Data Preprocessing",
+        status: "Mini · Python Data Preprocessing",
         overview:
           "Mini-project from Python Fundamentals implementing a structured file-to-file log cleaning pipeline from raw.log to clean.log.",
         problem:
@@ -207,8 +207,8 @@
       title: "Coffee Expense Tracker",
       pinned: false,
       isPrivate: false,
-      categoryKey: "learning",
-      categoryLabel: "Learning",
+      categoryKey: "mini",
+      categoryLabel: "Mini",
       date: "Dec 2026",
       datetime: "2026-12",
       description:
@@ -217,7 +217,7 @@
       cardLinkUrl:
         "https://github.com/Ryan-Ademaputra/Learning/blob/main/Machine-Learning/01-python-fundamentals/proyek-akhir/kopi_tracker.py",
       modal: {
-        status: "Learning · Python CLI Utility",
+        status: "Mini · Python CLI Utility",
         overview:
           "Interactive terminal expense tracker built to practice modular functions, typed lists of dictionaries, exception handling, and formatted currency output.",
         problem:
@@ -240,8 +240,8 @@
       title: "Course Grade Calculator",
       pinned: false,
       isPrivate: false,
-      categoryKey: "learning",
-      categoryLabel: "Learning",
+      categoryKey: "mini",
+      categoryLabel: "Mini",
       date: "Dec 2026",
       datetime: "2026-12",
       description:
@@ -250,7 +250,7 @@
       cardLinkUrl:
         "https://github.com/Ryan-Ademaputra/Learning/blob/main/Machine-Learning/01-python-fundamentals/proyek-akhir/kalkulator_nilai.py",
       modal: {
-        status: "Learning · Python Fundamentals",
+        status: "Mini · Python Fundamentals",
         overview:
           "Mini-project applying validated user input loops, list accumulation, and helper functions to compute average university course scores.",
         problem:
@@ -544,11 +544,12 @@
     if (visibleProjects.length === 0) {
       const empty = document.createElement("p");
       empty.className = "feed-empty anim-item";
-      const label = activeFilter === "learning" ? "Learning" : activeFilter.toUpperCase();
+      const labelMap = { learning: "Learning", mini: "Mini" };
+      const label = labelMap[activeFilter] || activeFilter.toUpperCase();
       empty.textContent =
         activeFilter === "all"
           ? "No public repositories found."
-          : `No ${label} repositories published yet.`;
+          : `No ${label} projects published yet.`;
       if (animate && !prefersReducedMotion()) {
         feed.classList.add("is-filtering-from");
       }
