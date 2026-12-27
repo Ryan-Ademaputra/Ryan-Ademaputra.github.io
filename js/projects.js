@@ -10,7 +10,7 @@
 
   const GITHUB_USERNAME = "Ryan-Ademaputra";
   const REPOS_API_URL = `https://api.github.com/users/${GITHUB_USERNAME}/repos?sort=pushed&direction=desc&per_page=30&type=owner`;
-  const CACHE_KEY = "nayr_github_projects_v3";
+  const CACHE_KEY = "nayr_github_projects_v4";
   const CACHE_TTL_MS = 10 * 60 * 1000; // 10 minutes
 
   // Repositories intentionally excluded from the Projects feed
@@ -165,9 +165,113 @@
     }
   ];
 
+  /* Mini-projects inside Learning/Machine-Learning/01-python-fundamentals/proyek-akhir */
+  const LEARNING_MINI_PROJECTS = [
+    {
+      id: "log-cleaner-cli",
+      repoName: "Learning",
+      defaultExplorerPath: "Machine-Learning/01-python-fundamentals/proyek-akhir/log_cleaner.py",
+      title: "Log Cleaner CLI",
+      pinned: false,
+      isPrivate: false,
+      categoryKey: "learning",
+      categoryLabel: "Learning",
+      date: "Dec 2026",
+      datetime: "2026-12",
+      description:
+        "Python log preprocessing pipeline that reads raw logs, validates timestamp and severity formats (INFO/WARN/ERROR), removes duplicates, and exports clean logs.",
+      cardLinkLabel: "GitHub",
+      cardLinkUrl:
+        "https://github.com/Ryan-Ademaputra/Learning/tree/main/Machine-Learning/01-python-fundamentals/proyek-akhir/log_cleaner.py",
+      modal: {
+        status: "Learning · Python Data Preprocessing",
+        overview:
+          "Mini-project from Python Fundamentals implementing a structured file-to-file log cleaning pipeline from raw.log to clean.log.",
+        problem:
+          "Raw application logs frequently contain blank lines, malformed records, inconsistent casing, and repeated entries that hinder analysis.",
+        solution:
+          "Chains five focused Python functions: file ingestion with FileNotFoundError handling, whitespace stripping, 3-part pipe-delimited format and level validation, order-preserving set deduplication, and clean file output.",
+        architecture:
+          "Single-module pipeline (log_cleaner_mini.py) using pathlib.Path and Python standard library sets/lists inside Learning/Machine-Learning/01-python-fundamentals/proyek-akhir/log_cleaner.py.",
+        technologies: ["Python", "pathlib", "Data Cleaning", "CLI"],
+        liveUrl: null,
+        repoUrl:
+          "https://github.com/Ryan-Ademaputra/Learning/tree/main/Machine-Learning/01-python-fundamentals/proyek-akhir/log_cleaner.py",
+        repoPlaceholder: null
+      }
+    },
+    {
+      id: "coffee-expense-tracker",
+      repoName: "Learning",
+      defaultExplorerPath: "Machine-Learning/01-python-fundamentals/proyek-akhir",
+      title: "Coffee Expense Tracker",
+      pinned: false,
+      isPrivate: false,
+      categoryKey: "learning",
+      categoryLabel: "Learning",
+      date: "Dec 2026",
+      datetime: "2026-12",
+      description:
+        "Interactive Python CLI utility for recording itemized coffee purchases with integer input validation, formatted IDR totals, and average spend calculation.",
+      cardLinkLabel: "GitHub",
+      cardLinkUrl:
+        "https://github.com/Ryan-Ademaputra/Learning/blob/main/Machine-Learning/01-python-fundamentals/proyek-akhir/kopi_tracker.py",
+      modal: {
+        status: "Learning · Python CLI Utility",
+        overview:
+          "Interactive terminal expense tracker built to practice modular functions, typed lists of dictionaries, exception handling, and formatted currency output.",
+        problem:
+          "Quickly logging small daily purchases from the terminal requires clean loop control and graceful handling of invalid numeric input.",
+        solution:
+          "Separates item collection (kumpulan_item), aggregation (hitung_total), and averaging (hitung_rata_rata) with try/except ValueError validation and comma-formatted Rupiah output.",
+        architecture:
+          "Modular typed Python script (kopi_tracker.py) with standard __main__ entry point inside Learning/Machine-Learning/01-python-fundamentals/proyek-akhir.",
+        technologies: ["Python", "Type Hints", "CLI"],
+        liveUrl: null,
+        repoUrl:
+          "https://github.com/Ryan-Ademaputra/Learning/blob/main/Machine-Learning/01-python-fundamentals/proyek-akhir/kopi_tracker.py",
+        repoPlaceholder: null
+      }
+    },
+    {
+      id: "course-grade-calculator",
+      repoName: "Learning",
+      defaultExplorerPath: "Machine-Learning/01-python-fundamentals/proyek-akhir",
+      title: "Course Grade Calculator",
+      pinned: false,
+      isPrivate: false,
+      categoryKey: "learning",
+      categoryLabel: "Learning",
+      date: "Dec 2026",
+      datetime: "2026-12",
+      description:
+        "Interactive Python CLI calculator that validates course counts and numeric grades using try/except loops and computes formatted average scores.",
+      cardLinkLabel: "GitHub",
+      cardLinkUrl:
+        "https://github.com/Ryan-Ademaputra/Learning/blob/main/Machine-Learning/01-python-fundamentals/proyek-akhir/kalkulator_nilai.py",
+      modal: {
+        status: "Learning · Python Fundamentals",
+        overview:
+          "Mini-project applying validated user input loops, list accumulation, and helper functions to compute average university course scores.",
+        problem:
+          "Unvalidated terminal input can crash grade calculation scripts when non-numeric values or zero/negative course counts are entered.",
+        solution:
+          "Wraps course count and score prompts in guarded try/except ValueError loops, stores scores in a list, and computes safe averages with formatted f-string output.",
+        architecture:
+          "Standalone Python CLI script (kalkulator_nilai.py) located in Learning/Machine-Learning/01-python-fundamentals/proyek-akhir.",
+        technologies: ["Python", "Exception Handling", "CLI"],
+        liveUrl: null,
+        repoUrl:
+          "https://github.com/Ryan-Ademaputra/Learning/blob/main/Machine-Learning/01-python-fundamentals/proyek-akhir/kalkulator_nilai.py",
+        repoPlaceholder: null
+      }
+    }
+  ];
+
   /* Local baseline used immediately before fetch completes or when offline/rate-limited */
   const FALLBACK_PROJECTS = [
     ...FEATURED_PRIVATE_PROJECTS,
+    ...LEARNING_MINI_PROJECTS,
     {
       id: "learning",
       repoName: "Learning",
@@ -195,7 +299,10 @@
     const privateOnly = FEATURED_PRIVATE_PROJECTS.filter(
       (p) => !publicIds.has(p.id.toLowerCase())
     );
-    return [...privateOnly, ...publicProjects];
+    const miniOnly = LEARNING_MINI_PROJECTS.filter(
+      (p) => !publicIds.has(p.id.toLowerCase())
+    );
+    return [...privateOnly, ...publicProjects, ...miniOnly];
   }
 
   /* Smart weighted AI vs. ML vs. Learning repository classifier */
@@ -1293,9 +1400,10 @@
       setModalTab("overview");
     } else {
       currentModalRepoName = project.repoName || project.title;
-      currentExplorerPath = "";
+      currentExplorerPath = project.defaultExplorerPath || "";
       if (modalTabsEl) modalTabsEl.hidden = false;
-      const defaultModalTab = project.categoryKey === "learning" ? "files" : "overview";
+      const defaultModalTab =
+        project.categoryKey === "learning" && !project.defaultExplorerPath ? "files" : "overview";
       setModalTab(defaultModalTab);
     }
 
