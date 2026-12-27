@@ -1366,6 +1366,10 @@ html[data-theme="light"] .contrib-label {
   flex-shrink: 0;
 }
 
+.modal-tabs[hidden] {
+  display: none;
+}
+
 .modal-tab-btn {
   height: 42px;
   display: flex;

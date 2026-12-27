@@ -10,7 +10,7 @@
 
   const GITHUB_USERNAME = "Ryan-Ademaputra";
   const REPOS_API_URL = `https://api.github.com/users/${GITHUB_USERNAME}/repos?sort=pushed&direction=desc&per_page=30&type=owner`;
-  const CACHE_KEY = "nayr_github_projects_v2";
+  const CACHE_KEY = "nayr_github_projects_v3";
   const CACHE_TTL_MS = 10 * 60 * 1000; // 10 minutes
 
   // Repositories intentionally excluded from the Projects feed
@@ -100,13 +100,80 @@
     }
   };
 
+  /* Featured local/private projects displayed alongside synced public GitHub repos.
+     If a repo with the same name is later made public on GitHub, the live public repo
+     automatically replaces its private entry and unlocks the README & Files tabs. */
+  const FEATURED_PRIVATE_PROJECTS = [
+    {
+      id: "onefourth",
+      repoName: "oneFourth",
+      title: "oneFourth",
+      pinned: false,
+      isPrivate: true,
+      categoryKey: "ai",
+      categoryLabel: "AI",
+      date: "Dec 2026",
+      datetime: "2026-12",
+      description:
+        "Serverless multi-user AI assistant on Telegram & WhatsApp Cloud API for discovering verified scholarships, internships, and jobs using Cloudflare Workers, D1, and Gemini AI.",
+      cardLinkLabel: null,
+      cardLinkUrl: null,
+      modal: {
+        status: "AI · Serverless Telegram Bot",
+        overview:
+          "2-way, multi-user career and scholarship discovery bot running 24/7 on Cloudflare Workers and Cloudflare D1 (SQLite), combining scheduled catalog sync, live web search grounding, and Gemini AI.",
+        problem:
+          "Students spend hours checking scattered portals for scholarships, internships, and jobs, often encountering expired deadlines, closed listings, or irrelevant openings.",
+        solution:
+          "Guides each user through a 3-step profile onboarding in Telegram, pairs a 6-hour Cloudflare Cron catalog sync (Remotive, Arbeitnow, official Indonesian portals) with live web search fallback, deduplicates seen URLs per user, and analyzes compatibility for any pasted opportunity link.",
+        architecture:
+          "Cloudflare Worker (Hono + TypeScript) handling Telegram Bot API webhooks and HMAC-SHA256 WhatsApp webhooks, backed by Cloudflare D1 (SQLite) for profiles/opportunities/bookmarks, Gemini AI for NLU/ranking/analysis, and 6-hour Cron Triggers.",
+        technologies: [
+          "TypeScript",
+          "Cloudflare Workers",
+          "Hono",
+          "Cloudflare D1",
+          "Gemini AI",
+          "Telegram Bot API",
+          "Vitest"
+        ],
+        liveUrl: null,
+        repoUrl: null,
+        repoPlaceholder: "Private repository · Source available on request"
+      }
+    },
+    {
+      id: "agent-tugas-kampus",
+      repoName: "agent-tugas-kampus",
+      title: "agent-tugas-kampus",
+      pinned: false,
+      isPrivate: true,
+      categoryKey: "ai",
+      categoryLabel: "AI",
+      date: "Dec 2026",
+      datetime: "2026-12",
+      description: CURATED_OVERRIDES["agent-tugas-kampus"].description,
+      cardLinkLabel: null,
+      cardLinkUrl: null,
+      modal: {
+        ...CURATED_OVERRIDES["agent-tugas-kampus"].modal,
+        status: "AI · Telegram Automation Bot",
+        liveUrl: null,
+        repoUrl: null,
+        repoPlaceholder: "Private repository · Source available on request"
+      }
+    }
+  ];
+
   /* Local baseline used immediately before fetch completes or when offline/rate-limited */
   const FALLBACK_PROJECTS = [
+    ...FEATURED_PRIVATE_PROJECTS,
     {
       id: "learning",
       repoName: "Learning",
       title: "Learning",
       pinned: false,
+      isPrivate: false,
       categoryKey: "learning",
       categoryLabel: "Learning",
       date: "Dec 2026",
@@ -122,6 +189,14 @@
       }
     }
   ];
+
+  function mergeWithFeaturedPrivate(publicProjects) {
+    const publicIds = new Set(publicProjects.map((p) => p.id.toLowerCase()));
+    const privateOnly = FEATURED_PRIVATE_PROJECTS.filter(
+      (p) => !publicIds.has(p.id.toLowerCase())
+    );
+    return [...privateOnly, ...publicProjects];
+  }
 
   /* Smart weighted AI vs. ML vs. Learning repository classifier */
   const LEARNING_PATTERNS = [
@@ -461,6 +536,11 @@
           }
         });
         footer.appendChild(link);
+      } else if (project.isPrivate) {
+        const privLabel = document.createElement("span");
+        privLabel.className = "post-github-placeholder";
+        privLabel.textContent = "Private";
+        footer.appendChild(privLabel);
       } else {
         const placeholder = document.createElement("span");
         placeholder.className = "post-github-placeholder";
@@ -527,22 +607,23 @@
         throw new Error(`HTTP ${response.status}`);
       }
       const repos = await response.json();
-      const parsed = parseGitHubRepos(repos);
+      const parsedPublic = parseGitHubRepos(repos);
 
-      if (parsed.length > 0) {
-        projectsData = parsed;
-        const label = `GitHub · ${parsed.length} repo${parsed.length === 1 ? "" : "s"}`;
-        writeCache(parsed, label);
+      if (parsedPublic.length > 0) {
+        projectsData = mergeWithFeaturedPrivate(parsedPublic);
+        const total = projectsData.length;
+        const label = `${total} project${total === 1 ? "" : "s"}`;
+        writeCache(projectsData, label);
         setStatus(label);
         renderProjectsFeed(true);
       } else {
         projectsData = FALLBACK_PROJECTS.slice();
-        setStatus("Local fallback");
+        setStatus(`${projectsData.length} projects`);
         renderProjectsFeed(true);
       }
     } catch (_) {
       projectsData = FALLBACK_PROJECTS.slice();
-      setStatus("Offline fallback");
+      setStatus(`${projectsData.length} projects`);
       renderProjectsFeed(true);
     } finally {
       if (refreshBtn) {
@@ -1205,10 +1286,18 @@
       footer.appendChild(note);
     }
 
-    currentModalRepoName = project.repoName || project.title;
-    currentExplorerPath = "";
-    const defaultModalTab = project.categoryKey === "learning" ? "files" : "overview";
-    setModalTab(defaultModalTab);
+    const modalTabsEl = modalDialog.querySelector(".modal-tabs");
+    if (project.isPrivate) {
+      currentModalRepoName = null;
+      if (modalTabsEl) modalTabsEl.hidden = true;
+      setModalTab("overview");
+    } else {
+      currentModalRepoName = project.repoName || project.title;
+      currentExplorerPath = "";
+      if (modalTabsEl) modalTabsEl.hidden = false;
+      const defaultModalTab = project.categoryKey === "learning" ? "files" : "overview";
+      setModalTab(defaultModalTab);
+    }
 
     modalBackdrop.hidden = false;
     document.body.classList.add("modal-open");
