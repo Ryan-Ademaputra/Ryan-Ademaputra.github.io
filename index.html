@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Ryan Ademaputra (@nayr) — Informatics Student at Diponegoro University, Machine Learning & AI Engineer. Minimalist developer portfolio.">
+  <meta name="theme-color" content="#09090B">
+  <title>&gt;_ Ryan Ademaputra (@nayr)</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/icons/favicon.svg">
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem("nayr_theme") === "light") {
+          document.documentElement.setAttribute("data-theme", "light");
+        }
+      } catch (_) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="./css/style.css?v=14">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="app-shell">
+    <!-- Left Sidebar: Sticky Navigation -->
+    <aside class="sidebar-left" aria-label="Primary navigation">
+      <div class="sidebar-left-top">
+        <a href="#top" class="brand-logo" data-nav="home" aria-label="Nayr home">
+          <span>N</span><span class="brand-dot">.</span>
+        </a>
+
+        <nav class="primary-nav" aria-label="Primary">
+          <ul class="nav-list">
+            <li>
+              <a href="#top" class="nav-link is-active" data-nav="home">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+                  <path d="M3 10.5L12 3l9 7.5V21h-6v-6H9v6H3V10.5z"/>
+                </svg>
+                <span>Home</span>
+              </a>
+            </li>
+            <li>
+              <a href="#projects" class="nav-link" data-nav="projects">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+                  <path d="M3 5h7l2 2h9v12H3V5z"/>
+                </svg>
+                <span>Projects</span>
+              </a>
+            </li>
+            <li>
+              <a href="#about" class="nav-link" data-nav="about">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+                  <circle cx="12" cy="8" r="4"/>
+                  <path d="M4 20c0-3.5 3.6-6 8-6s8 2.5 8 6"/>
+                </svg>
+                <span>About</span>
+              </a>
+            </li>
+            <li>
+              <a href="#contact" class="nav-link" data-nav="contact">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+                  <rect x="3" y="5" width="18" height="14"/>
+                  <path d="M3 7l9 6 9-6"/>
+                </svg>
+                <span>Contact</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+
+        <a href="#contact" class="cta-contact" data-nav="contact">Contact</a>
+      </div>
+
+      <div class="sidebar-profile" aria-label="Developer profile summary">
+        <div class="terminal-avatar terminal-avatar--sm" aria-hidden="true">
+          <span class="terminal-prompt">&gt;</span><span class="terminal-cursor">_</span>
+        </div>
+        <div class="sidebar-profile-text">
+          <span class="sidebar-profile-name">Ryan Ademaputra</span>
+          <span class="sidebar-profile-handle">@nayr</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Center Column: Profile and Feed -->
+    <main id="main-content" class="center-column">
+      <header class="top-bar" id="top">
+        <button
+          type="button"
+          class="theme-toggle-btn"
+          id="theme-toggle"
+          aria-label="Switch to light mode"
+          aria-pressed="false"
+          title="Toggle light/dark mode"
+        >
+          <svg class="theme-icon theme-icon--sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2.5M12 19.5V22M4.93 4.93l1.77 1.77M17.3 17.3l1.77 1.77M2 12h2.5M19.5 12H22M4.93 19.07l1.77-1.77M17.3 6.7l1.77-1.77"/>
+          </svg>
+          <svg class="theme-icon theme-icon--moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+            <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/>
+          </svg>
+        </button>
+        <div class="top-bar-title-group">
+          <h1 class="top-bar-title">Ryan Ademaputra</h1>
+          <span class="top-bar-subtitle">@nayr</span>
+        </div>
+        <a href="#top" class="mobile-brand" data-nav="home" aria-label="Nayr home">N.</a>
+      </header>
+
+      <section class="profile-header" aria-label="Profile header">
+        <div class="profile-banner">
+          <img src="./assets/images/profile-banner.jpg?v=2" alt="Ryan Ademaputra monochrome black hole banner" width="1493" height="640" decoding="async">
+        </div>
+
+        <div class="profile-header-body">
+          <div class="profile-avatar-row">
+            <div class="terminal-avatar terminal-avatar--lg" role="img" aria-label="Terminal prompt avatar">
+              <span class="terminal-prompt">&gt;</span><span class="terminal-cursor" aria-hidden="true">_</span>
+            </div>
+
+            <a href="https://github.com/Ryan-Ademaputra" target="_blank" rel="noopener noreferrer" class="btn-outline-github">
+              <span>GitHub</span>
+              <svg class="arrow-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true">
+                <path d="M4.5 11.5L11.5 4.5"/>
+                <path d="M6 4.5h5.5V10"/>
+              </svg>
+            </a>
+          </div>
+
+          <div class="profile-info-row">
+            <div class="profile-info-main">
+              <div class="profile-identity">
+                <h2 class="profile-name">Ryan Ademaputra</h2>
+                <p class="profile-handle">@nayr</p>
+              </div>
+
+              <p class="profile-bio">
+                Informatics Student at Diponegoro University<br>
+                Machine Learning &amp; AI Engineer
+              </p>
+
+              <p class="profile-location">
+                <svg class="location-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" aria-hidden="true">
+                  <path d="M12 21s-6-5.4-6-11a6 6 0 1 1 12 0c0 5.6-6 11-6 11z"/>
+                  <circle cx="12" cy="10" r="2"/>
+                </svg>
+                <span>Semarang, Indonesia</span>
+              </p>
+            </div>
+
+            <a
+              href="https://github.com/Ryan-Ademaputra"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="contrib-widget"
+              aria-label="GitHub contributions for Ryan-Ademaputra"
+            >
+              <div class="contrib-header">
+                <span class="contrib-label" id="contrib-period">GITHUB · 20W</span>
+                <span class="contrib-count" id="contrib-count">—</span>
+              </div>
+              <div class="contrib-grid" id="contrib-grid" aria-hidden="true"></div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Profile Tabs -->
+      <div class="tabs-bar" id="profile-tabs" role="tablist" aria-label="Profile content">
+        <button
+          type="button"
+          class="tab-btn is-active"
+          id="tab-projects"
+          role="tab"
+          aria-selected="true"
+          aria-controls="panel-projects"
+          data-tab="projects"
+        >
+          Projects
+        </button>
+        <button
+          type="button"
+          class="tab-btn"
+          id="tab-updates"
+          role="tab"
+          aria-selected="false"
+          aria-controls="panel-updates"
+          data-tab="updates"
+          tabindex="-1"
+        >
+          Updates
+        </button>
+        <button
+          type="button"
+          class="tab-btn"
+          id="tab-about"
+          role="tab"
+          aria-selected="false"
+          aria-controls="panel-about"
+          data-tab="about"
+          tabindex="-1"
+        >
+          About
+        </button>
+        <span class="tabs-indicator" aria-hidden="true"></span>
+      </div>
+
+      <!-- Tab Panels -->
+      <div class="feed-panels">
+        <!-- Projects Panel -->
+        <section
+          id="panel-projects"
+          class="tab-panel is-active"
+          role="tabpanel"
+          aria-labelledby="tab-projects"
+          data-panel="projects"
+        >
+          <div class="category-bar" role="group" aria-label="Filter projects by category">
+            <div class="category-filters">
+              <button type="button" class="category-filter is-active" data-filter="all" aria-pressed="true">All</button>
+              <button type="button" class="category-filter" data-filter="ai" aria-pressed="false">AI</button>
+              <button type="button" class="category-filter" data-filter="ml" aria-pressed="false">ML</button>
+              <button type="button" class="category-filter" data-filter="learning" aria-pressed="false">Learning</button>
+            </div>
+            <div class="projects-sync-meta">
+              <span class="projects-sync-status" id="projects-status">Syncing GitHub…</span>
+              <button type="button" class="updates-refresh-btn" id="projects-refresh" aria-label="Refresh GitHub projects">
+                Refresh
+              </button>
+            </div>
+          </div>
+          <div id="projects-feed" class="feed-list" aria-live="polite"></div>
+        </section>
+
+        <!-- Updates Panel -->
+        <section
+          id="panel-updates"
+          class="tab-panel"
+          role="tabpanel"
+          aria-labelledby="tab-updates"
+          data-panel="updates"
+          hidden
+        >
+          <div class="updates-source-bar">
+            <span class="updates-status" id="updates-status">Syncing public GitHub activity (@Ryan-Ademaputra)…</span>
+            <button type="button" class="updates-refresh-btn" id="updates-refresh" aria-label="Refresh GitHub updates">
+              Refresh
+            </button>
+          </div>
+          <div id="updates-feed" class="feed-list" aria-live="polite"></div>
+        </section>
+
+        <!-- About Panel -->
+        <section
+          id="panel-about"
+          class="tab-panel"
+          role="tabpanel"
+          aria-labelledby="tab-about"
+          data-panel="about"
+          hidden
+        >
+          <div class="about-content">
+            <p class="about-paragraph anim-item">
+              I am an Informatics student at Diponegoro University (UNDIP) in Semarang, Indonesia, with a primary focus on Machine Learning and Artificial Intelligence. My academic and personal work centers on building a strong foundation in algorithms, data processing, and applied ML systems toward becoming an AI and Machine Learning Engineer.
+            </p>
+            <p class="about-paragraph anim-item">
+              Alongside machine learning, I work on software engineering and practical automation tools designed to solve everyday problems cleanly and reliably. I prefer simple, maintainable architectures, lightweight Linux environments, and purposeful software free of unnecessary complexity.
+            </p>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- Right Sidebar: Tech Stack & Links -->
+    <aside class="sidebar-right" aria-label="Tech stack and links">
+      <section class="sidebar-section" aria-labelledby="stack-heading">
+        <h2 id="stack-heading" class="sidebar-heading">Tech Stack</h2>
+
+        <div class="stack-group">
+          <h3 class="stack-category">ENVIRONMENT</h3>
+          <ul class="stack-list">
+            <li class="stack-item">
+              <svg class="stack-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3.5L4.5 20c2.1-1.3 4.6-2 7.5-2s5.4.7 7.5 2L12 3.5z"/>
+                <path d="M9.6 15.2c.6-1.5 1.5-2.4 2.4-2.4s1.8.9 2.4 2.4"/>
+              </svg>
+              <span>Arch Linux</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="stack-group">
+          <h3 class="stack-category">LANGUAGES</h3>
+          <ul class="stack-list">
+            <li class="stack-item">
+              <svg class="stack-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3.5c-3 0-4.5 1.2-4.5 3.3v2.4h5.5v1.3H6.2C4.4 10.5 3.5 12 3.5 14.3s.9 3.8 2.7 3.8h1.8v-2.4c0-1.9 1.4-3.2 3.4-3.2h4.2c1.6 0 2.9-1.2 2.9-2.8V6.8c0-2.1-1.6-3.3-4.5-3.3z"/>
+                <path d="M12 20.5c3 0 4.5-1.2 4.5-3.3v-2.4H11v-1.3h6.8c1.8 0 2.7-1.5 2.7-3.8s-.9-3.8-2.7-3.8H16"/>
+                <circle cx="9.6" cy="6.4" r="0.8" fill="currentColor" stroke="none"/>
+                <circle cx="14.4" cy="17.6" r="0.8" fill="currentColor" stroke="none"/>
+              </svg>
+              <span>Python</span>
+            </li>
+            <li class="stack-item">
+              <svg class="stack-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="6.5" cy="6.5" r="2.2"/>
+                <circle cx="6.5" cy="17.5" r="2.2"/>
+                <circle cx="17.5" cy="9.5" r="2.2"/>
+                <path d="M6.5 8.7v6.6"/>
+                <path d="M17.5 11.7c0 3.2-2.2 5.8-8.8 5.8"/>
+              </svg>
+              <span>Git</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="stack-group">
+          <h3 class="stack-category">AI &amp; AGENTS</h3>
+          <ul class="stack-list">
+            <li class="stack-item">
+              <svg class="stack-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 19.5C7.2 11.2 9.6 4.5 12 4.5s4.8 6.7 7 15"/>
+                <path d="M7.5 15.5c1.5-2.1 3-3.1 4.5-3.1s3 1 4.5 3.1"/>
+              </svg>
+              <span>Antigravity</span>
+            </li>
+            <li class="stack-item">
+              <svg class="stack-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 4v16"/>
+                <path d="M4.5 8.5c2.4 0 4.8.9 7.5 2.6 2.7-1.7 5.1-2.6 7.5-2.6"/>
+                <path d="M6.8 12.2c1.7 0 3.4.5 5.2 1.6 1.8-1.1 3.5-1.6 5.2-1.6"/>
+                <circle cx="12" cy="4" r="1.2" fill="currentColor" stroke="none"/>
+              </svg>
+              <span>Hermes</span>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="sidebar-section sidebar-section--divided" id="contact" tabindex="-1" aria-labelledby="links-heading">
+        <div class="sidebar-heading-group">
+          <h2 id="links-heading" class="sidebar-heading">Contact &amp; Links</h2>
+          <p class="sidebar-subtitle">Profiles and direct inquiries</p>
+        </div>
+        <ul class="links-list">
+          <li>
+            <a href="https://github.com/Ryan-Ademaputra" target="_blank" rel="noopener noreferrer" class="link-row">
+              <div class="link-row-main">
+                <svg class="link-row-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+                  <path d="M9 19c-4 1.2-4-2-6-2.5M15 21v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/>
+                </svg>
+                <div class="link-row-text">
+                  <span class="link-row-label">GitHub</span>
+                  <span class="link-row-sub">@Ryan-Ademaputra</span>
+                </div>
+              </div>
+              <svg class="chevron-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true">
+                <path d="M6 3.5L10.5 8 6 12.5"/>
+              </svg>
+            </a>
+          </li>
+          <li>
+            <a href="mailto:ademaputraryan@gmail.com" class="link-row" aria-label="Email ademaputraryan@gmail.com">
+              <div class="link-row-main">
+                <svg class="link-row-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+                  <rect x="3" y="5" width="18" height="14"/>
+                  <path d="M3 7l9 6 9-6"/>
+                </svg>
+                <div class="link-row-text">
+                  <span class="link-row-label">Email</span>
+                  <span class="link-row-sub">ademaputraryan@gmail.com</span>
+                </div>
+              </div>
+              <svg class="chevron-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true">
+                <path d="M6 3.5L10.5 8 6 12.5"/>
+              </svg>
+            </a>
+          </li>
+          <li>
+            <a href="https://www.instagram.com/ademaputraryan" target="_blank" rel="noopener noreferrer" class="link-row" aria-label="Instagram @ademaputraryan">
+              <div class="link-row-main">
+                <svg class="link-row-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+                  <rect x="3" y="3" width="18" height="18" rx="4"/>
+                  <circle cx="12" cy="12" r="4"/>
+                  <circle cx="17.5" cy="6.5" r="0.75" fill="currentColor" stroke="none"/>
+                </svg>
+                <div class="link-row-text">
+                  <span class="link-row-label">Instagram</span>
+                  <span class="link-row-sub">@ademaputraryan</span>
+                </div>
+              </div>
+              <svg class="chevron-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true">
+                <path d="M6 3.5L10.5 8 6 12.5"/>
+              </svg>
+            </a>
+          </li>
+          <li>
+            <a href="https://www.linkedin.com/in/username" target="_blank" rel="noopener noreferrer" class="link-row" aria-label="LinkedIn profile (update username)">
+              <div class="link-row-main">
+                <svg class="link-row-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+                  <rect x="3" y="3" width="18" height="18" rx="2"/>
+                  <path d="M8 10v7"/>
+                  <circle cx="8" cy="7.2" r="0.9" fill="currentColor" stroke="none"/>
+                  <path d="M12 17v-4.2a2.5 2.5 0 0 1 5 0V17"/>
+                  <path d="M12 10v7"/>
+                </svg>
+                <div class="link-row-text">
+                  <span class="link-row-label">LinkedIn</span>
+                  <span class="link-row-sub">linkedin.com/in/username</span>
+                </div>
+              </div>
+              <svg class="chevron-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true">
+                <path d="M6 3.5L10.5 8 6 12.5"/>
+              </svg>
+            </a>
+          </li>
+        </ul>
+      </section>
+
+      <footer class="site-credit" aria-label="Site ownership">
+        <p class="site-credit-owner">&copy; 2026 Ryan Ademaputra (@nayr)</p>
+        <p class="site-credit-note">Personal portfolio of Ryan Ademaputra</p>
+      </footer>
+    </aside>
+  </div>
+
+  <!-- Mobile Navigation Bar (< 768px) -->
+  <nav class="mobile-nav" aria-label="Mobile navigation">
+    <a href="#top" class="mobile-nav-link is-active" data-nav="home">Home</a>
+    <a href="#projects" class="mobile-nav-link" data-nav="projects">Projects</a>
+    <a href="#about" class="mobile-nav-link" data-nav="about">About</a>
+    <a href="#contact" class="mobile-nav-link" data-nav="contact">Contact</a>
+  </nav>
+
+  <!-- Project Detail Modal -->
+  <div class="modal-backdrop" id="project-modal" hidden>
+    <div
+      class="modal-dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-title"
+      aria-describedby="modal-overview"
+    >
+      <header class="modal-header">
+        <div class="modal-header-meta">
+          <span class="modal-eyebrow" id="modal-status"></span>
+          <h2 class="modal-title" id="modal-title"></h2>
+        </div>
+        <button type="button" class="modal-close" id="modal-close" aria-label="Close project details">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" aria-hidden="true">
+            <path d="M6 6l12 12"/>
+            <path d="M18 6L6 18"/>
+          </svg>
+        </button>
+      </header>
+
+      <div class="modal-tabs" role="tablist" aria-label="Project detail views">
+        <button
+          type="button"
+          class="modal-tab-btn is-active"
+          id="modal-tab-overview"
+          role="tab"
+          aria-selected="true"
+          aria-controls="modal-panel-overview"
+          data-modal-tab="overview"
+        >
+          Overview
+        </button>
+        <button
+          type="button"
+          class="modal-tab-btn"
+          id="modal-tab-readme"
+          role="tab"
+          aria-selected="false"
+          aria-controls="modal-panel-readme"
+          data-modal-tab="readme"
+          tabindex="-1"
+        >
+          README
+        </button>
+        <button
+          type="button"
+          class="modal-tab-btn"
+          id="modal-tab-files"
+          role="tab"
+          aria-selected="false"
+          aria-controls="modal-panel-files"
+          data-modal-tab="files"
+          tabindex="-1"
+        >
+          Files
+        </button>
+        <span class="modal-tabs-indicator" aria-hidden="true"></span>
+      </div>
+
+      <div class="modal-body">
+        <div
+          id="modal-panel-overview"
+          class="modal-panel"
+          role="tabpanel"
+          aria-labelledby="modal-tab-overview"
+          data-modal-panel="overview"
+        >
+          <section class="modal-section">
+            <h3 class="modal-section-label">OVERVIEW</h3>
+            <p class="modal-section-text" id="modal-overview"></p>
+          </section>
+
+          <section class="modal-section">
+            <h3 class="modal-section-label">PROBLEM</h3>
+            <p class="modal-section-text" id="modal-problem"></p>
+          </section>
+
+          <section class="modal-section">
+            <h3 class="modal-section-label">SOLUTION</h3>
+            <p class="modal-section-text" id="modal-solution"></p>
+          </section>
+
+          <section class="modal-section">
+            <h3 class="modal-section-label">ARCHITECTURE</h3>
+            <p class="modal-section-text" id="modal-architecture"></p>
+          </section>
+
+          <section class="modal-section">
+            <h3 class="modal-section-label">TECHNOLOGIES USED</h3>
+            <ul class="modal-tech-list" id="modal-tech"></ul>
+          </section>
+        </div>
+
+        <div
+          id="modal-panel-readme"
+          class="modal-panel"
+          role="tabpanel"
+          aria-labelledby="modal-tab-readme"
+          data-modal-panel="readme"
+          hidden
+        >
+          <div class="readme-body" id="modal-readme-content" aria-live="polite"></div>
+        </div>
+
+        <div
+          id="modal-panel-files"
+          class="modal-panel"
+          role="tabpanel"
+          aria-labelledby="modal-tab-files"
+          data-modal-panel="files"
+          hidden
+        >
+          <section class="modal-section" id="modal-explorer-section">
+            <div class="explorer-header">
+              <h3 class="modal-section-label">REPOSITORY CONTENTS</h3>
+              <nav class="explorer-breadcrumbs" id="explorer-breadcrumbs" aria-label="Repository path"></nav>
+            </div>
+            <div class="explorer-box" id="explorer-list" aria-live="polite"></div>
+          </section>
+        </div>
+      </div>
+
+      <footer class="modal-footer" id="modal-footer"></footer>
+    </div>
+  </div>
+
+  <script src="./js/projects.js?v=5" defer></script>
+  <script src="./js/updates.js?v=3" defer></script>
+  <script src="./js/tabs.js?v=4" defer></script>
+  <script src="./js/main.js?v=9" defer></script>
+</body>
+</html>
