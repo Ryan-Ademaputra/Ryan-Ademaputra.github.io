@@ -58,7 +58,10 @@ You can also open `index.html` directly in a browser (all paths are relative and
 
 ## Automatic GitHub Sync (Projects & Updates)
 
-- **Projects tab (`js/projects.js`)**: Automatically fetches published public repositories from `https://api.github.com/users/Ryan-Ademaputra/repos` (excluding forks, archived repos, and `Nayr-dev`), classifies each repository into **`AI`**, **`ML`**, or **`Learning`** using weighted matching across GitHub `topics`, repository name, description, and primary language, and includes an interactive GitHub-style **Repository Contents** folder browser inside the project modal (`GET /repos/{owner}/{repo}/contents/{path}`). Cached in `sessionStorage` for 10 minutes with a manual **Refresh** button and offline fallback.
+- **Projects tab (`js/projects.js`)**: Automatically fetches published public repositories from `https://api.github.com/users/Ryan-Ademaputra/repos` (excluding forks, archived repos, `Nayr-dev`, and `Ryan-Ademaputra.github.io`) and automatically classifies each repository into **`AI`**, **`ML`**, **`Learning`**, or **`Mini`**.
+  - **Explicit GitHub Topics (100% deterministic):** add topic `ai`, `ml` / `machine-learning`, `learning`, or `mini` / `mini-project` on any GitHub repository to force its exact category.
+  - **Smart Fallback Scoring:** automatically scores repository name, description, topics, and primary language (`Jupyter Notebook` → `ML`, LLM/agent/bot → `AI`, calculator/tracker/cleaner/cli → `Mini`, roadmap/study/learning → `Learning`).
+  - Includes an interactive GitHub-style **Repository Contents** folder browser & smart contextual **README** viewer inside the project modal.
 - **Updates tab (`js/updates.js`)**: Automatically syncs public activity from `https://api.github.com/users/Ryan-Ademaputra/events/public` (falling back to recently pushed public repositories if no recent events exist, and to local baseline updates when offline or rate-limited). Results are cached in `sessionStorage` for 10 minutes and can be refreshed manually via the **Refresh** button.
 
 ## GitHub Pages Deployment

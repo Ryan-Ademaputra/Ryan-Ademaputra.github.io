@@ -10,7 +10,7 @@
 
   const GITHUB_USERNAME = "Ryan-Ademaputra";
   const REPOS_API_URL = `https://api.github.com/users/${GITHUB_USERNAME}/repos?sort=pushed&direction=desc&per_page=30&type=owner`;
-  const CACHE_KEY = "nayr_github_projects_v5";
+  const CACHE_KEY = "nayr_github_projects_v6";
   const CACHE_TTL_MS = 10 * 60 * 1000; // 10 minutes
 
   // Repositories intentionally excluded from the Projects feed
@@ -305,7 +305,20 @@
     return [...privateOnly, ...publicProjects, ...miniOnly];
   }
 
-  /* Smart weighted AI vs. ML vs. Learning repository classifier */
+  /* Smart weighted AI vs. ML vs. Learning vs. Mini repository classifier */
+  const EXPLICIT_TOPICS = {
+    mini: new Set(["mini", "mini-project", "mini-projects", "small-project", "utility", "cli-tool"]),
+    learning: new Set(["learning", "study", "roadmap", "curriculum", "course", "belajar"]),
+    ml: new Set(["ml", "machine-learning", "deep-learning", "data-science"]),
+    ai: new Set(["ai", "artificial-intelligence", "ai-agent", "genai", "llm"])
+  };
+
+  const MINI_PATTERNS = [
+    { re: /(^|[^a-z])(mini|mini[-_ ]?project|proyek[-_ ]?kecil|proyek[-_ ]?akhir|small[-_ ]?project|tiny|micro)([^a-z]|$)/i, weight: 5 },
+    { re: /(^|[^a-z])(calculator|kalkulator|tracker|cleaner|converter|todo|to[-_ ]?do|timer|stopwatch|quiz|counter)([^a-z]|$)/i, weight: 4 },
+    { re: /(^|[^a-z])(cli|utility|utilities|helper|snippet|starter|simple|basic|sandbox)([^a-z]|$)/i, weight: 2.5 }
+  ];
+
   const LEARNING_PATTERNS = [
     { re: /(^|[^a-z])(learning|belajar|study|roadmap|curriculum|course|courses|bootcamp|fundamentals|tutorial|notes)([^a-z]|$)/i, weight: 5 },
     { re: /(^|[^a-z])(exercise|exercises|latihan|practice|modul|module|handbook)([^a-z]|$)/i, weight: 3 }
@@ -338,10 +351,34 @@
   }
 
   function classifyRepo(repo) {
-    const topicsText = Array.isArray(repo.topics) ? repo.topics.join(" ") : "";
+    const rawTopics = Array.isArray(repo.topics)
+      ? repo.topics.map((t) => String(t).toLowerCase().trim())
+      : [];
+
+    // 1. Explicit GitHub topic wins immediately for 100% deterministic control
+    if (rawTopics.some((t) => EXPLICIT_TOPICS.mini.has(t))) {
+      return { categoryKey: "mini", categoryLabel: "Mini" };
+    }
+    if (rawTopics.some((t) => EXPLICIT_TOPICS.learning.has(t))) {
+      return { categoryKey: "learning", categoryLabel: "Learning" };
+    }
+    if (rawTopics.some((t) => EXPLICIT_TOPICS.ml.has(t))) {
+      return { categoryKey: "ml", categoryLabel: "ML" };
+    }
+    if (rawTopics.some((t) => EXPLICIT_TOPICS.ai.has(t))) {
+      return { categoryKey: "ai", categoryLabel: "AI" };
+    }
+
+    // 2. Weighted multi-signal scoring across topics, name, description, and language
+    const topicsText = rawTopics.join(" ");
     const nameText = repo.name || "";
     const descText = repo.description || "";
     const lang = (repo.language || "").toLowerCase();
+
+    const miniScore =
+      scorePatterns(topicsText, MINI_PATTERNS, 2.2) +
+      scorePatterns(nameText, MINI_PATTERNS, 1.9) +
+      scorePatterns(descText, MINI_PATTERNS, 1.0);
 
     const learningScore =
       scorePatterns(topicsText, LEARNING_PATTERNS, 2.2) +
@@ -362,26 +399,18 @@
       mlScore += 4;
     }
 
-    if (learningScore === 0 && mlScore === 0 && aiScore === 0) {
+    const ranked = [
+      { key: "mini", label: "Mini", score: miniScore },
+      { key: "learning", label: "Learning", score: learningScore },
+      { key: "ml", label: "ML", score: mlScore },
+      { key: "ai", label: "AI", score: aiScore }
+    ].sort((a, b) => b.score - a.score);
+
+    if (ranked[0].score <= 0) {
       return { categoryKey: null, categoryLabel: null };
     }
 
-    if (learningScore >= mlScore && learningScore >= aiScore && learningScore > 0) {
-      return { categoryKey: "learning", categoryLabel: "Learning" };
-    }
-
-    if (mlScore > aiScore) {
-      return { categoryKey: "ml", categoryLabel: "ML" };
-    }
-
-    if (aiScore > mlScore) {
-      return { categoryKey: "ai", categoryLabel: "AI" };
-    }
-
-    if (lang === "jupyter notebook" || /machine[-_ ]?learning|ml/i.test(nameText)) {
-      return { categoryKey: "ml", categoryLabel: "ML" };
-    }
-    return { categoryKey: "ai", categoryLabel: "AI" };
+    return { categoryKey: ranked[0].key, categoryLabel: ranked[0].label };
   }
 
   function formatRepoDate(isoString) {

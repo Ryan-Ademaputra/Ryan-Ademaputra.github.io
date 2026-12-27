@@ -43,6 +43,9 @@
 
   function classifyUpdate(repoName, text) {
     const haystack = `${repoName || ""} ${text || ""}`.toLowerCase();
+    if (/(^|[^a-z])(mini|mini[- ]?project|proyek[- ]?kecil|calculator|kalkulator|tracker|cleaner|converter|todo|cli[- ]?tool)([^a-z]|$)/.test(haystack)) {
+      return { categoryKey: "mini", categoryLabel: "Mini" };
+    }
     if (/(^|[^a-z])(learning|belajar|study|roadmap|curriculum|course|fundamentals)([^a-z]|$)/.test(haystack)) {
       return { categoryKey: "learning", categoryLabel: "Learning" };
     }
