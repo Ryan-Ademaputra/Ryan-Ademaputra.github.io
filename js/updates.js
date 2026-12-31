@@ -10,10 +10,11 @@
   const GITHUB_USERNAME = "Ryan-Ademaputra";
   const EVENTS_API_URL = `https://api.github.com/users/${GITHUB_USERNAME}/events/public?per_page=20`;
   const REPOS_API_URL = `https://api.github.com/users/${GITHUB_USERNAME}/repos?sort=pushed&direction=desc&per_page=6&type=owner`;
-  const CACHE_KEY = "nayr_github_updates_v3";
-  const CACHE_TTL_MS = 5 * 60 * 1000; // 5 minutes
+  const CACHE_KEY = "nayr_github_updates_v4";
+  const BACKUP_CACHE_KEY = "nayr_github_updates_backup_v4";
+  const CACHE_TTL_MS = 3 * 60 * 1000; // 3 minutes
   const MAX_ITEMS = 6;
-  const MAX_COMMIT_REPOS = 4;
+  const MAX_COMMIT_REPOS = 3;
   const COMMITS_PER_REPO = 6;
 
   const ARROW_SVG =
@@ -236,17 +237,32 @@
   }
 
   function writeCache(items, sourceLabel) {
+    const payload = JSON.stringify({
+      timestamp: Date.now(),
+      sourceLabel,
+      items
+    });
     try {
-      sessionStorage.setItem(
-        CACHE_KEY,
-        JSON.stringify({
-          timestamp: Date.now(),
-          sourceLabel,
-          items
-        })
-      );
+      sessionStorage.setItem(CACHE_KEY, payload);
     } catch (_) {
       // Ignore storage quota or privacy-mode errors
+    }
+    try {
+      localStorage.setItem(BACKUP_CACHE_KEY, payload);
+    } catch (_) {
+      // Ignore storage quota or privacy-mode errors
+    }
+  }
+
+  function readBackupCache() {
+    try {
+      const raw = localStorage.getItem(BACKUP_CACHE_KEY);
+      if (!raw) return null;
+      const parsed = JSON.parse(raw);
+      if (!parsed || !Array.isArray(parsed.items) || parsed.items.length === 0) return null;
+      return parsed;
+    } catch (_) {
+      return null;
     }
   }
 
@@ -379,9 +395,12 @@
     const branch = repo.default_branch || "main";
     const isGenericPlaceholder = /^changed files:?$/i.test(subject);
 
+    const title = isGenericPlaceholder
+      ? `Updated ${repo.name}`
+      : trimSentence(subject, 96);
     const body = isGenericPlaceholder
-      ? `Updated files in ${repo.name} (${branch}${shortSha ? ` · ${shortSha}` : ""}).`
-      : `Committed to ${branch}${shortSha ? ` (${shortSha})` : ""}: "${subject}".`;
+      ? `Pushed updates to ${repo.name} (${branch}${shortSha ? ` · ${shortSha}` : ""}).`
+      : `Pushed to ${repo.name} · branch ${branch}${shortSha ? ` (${shortSha})` : ""}.`;
 
     const cat = classifyUpdate(repo.name, `${subject} ${repo.description || ""}`);
     const repoUrl = repo.html_url || `https://github.com/${GITHUB_USERNAME}/${repo.name}`;
@@ -393,7 +412,7 @@
       dateLabel,
       categoryKey: cat.categoryKey,
       categoryLabel: cat.categoryLabel,
-      title: `Updated ${repo.name}`,
+      title,
       body,
       url: commitItem.html_url || (commitItem.sha ? `${repoUrl}/commit/${commitItem.sha}` : repoUrl)
     };
@@ -516,16 +535,26 @@
         writeCache(items, sourceLabel);
         renderUpdates(items, sourceLabel);
       } else {
-        renderUpdates(
-          FALLBACK_UPDATES,
-          "No recent public GitHub activity found · showing local baseline updates"
-        );
+        const backup = readBackupCache();
+        if (backup) {
+          renderUpdates(backup.items, "Showing last synced GitHub commits (API rate-limited)");
+        } else {
+          renderUpdates(
+            FALLBACK_UPDATES,
+            "No recent public GitHub activity found · showing local baseline updates"
+          );
+        }
       }
     } catch (_) {
-      renderUpdates(
-        FALLBACK_UPDATES,
-        "GitHub feed unavailable offline or rate-limited · showing local fallback"
-      );
+      const backup = readBackupCache();
+      if (backup) {
+        renderUpdates(backup.items, "Showing last synced GitHub commits (offline or rate-limited)");
+      } else {
+        renderUpdates(
+          FALLBACK_UPDATES,
+          "GitHub feed unavailable offline or rate-limited · showing local fallback"
+        );
+      }
     } finally {
       if (refreshBtn) {
         refreshBtn.disabled = false;
