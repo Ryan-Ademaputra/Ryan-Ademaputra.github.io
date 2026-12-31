@@ -10,7 +10,7 @@
 
   const GITHUB_USERNAME = "Ryan-Ademaputra";
   const REPOS_API_URL = `https://api.github.com/users/${GITHUB_USERNAME}/repos?sort=pushed&direction=desc&per_page=30&type=owner`;
-  const CACHE_KEY = "nayr_github_projects_v6";
+  const CACHE_KEY = "nayr_github_projects_v7";
   const CACHE_TTL_MS = 10 * 60 * 1000; // 10 minutes
 
   // Repositories intentionally excluded from the Projects feed
@@ -74,12 +74,12 @@
       }
     },
     "agent-tugas-kampus": {
-      categoryKey: "ai",
-      categoryLabel: "AI",
+      categoryKey: "vibe-coding",
+      categoryLabel: "Vibe Coding",
       description:
         "Python automation system using Playwright, SQLite, ClickUp API, and Telegram alerts to track university assignments at UNDIP Kulon2.",
       modal: {
-        status: "AI · Automation",
+        status: "Vibe Coding · Automation",
         overview:
           "Python-based university assignment tracker built to collect course tasks from the UNDIP Kulon2 portal, sync changes into ClickUp, and deliver Telegram notifications.",
         problem:
@@ -110,8 +110,8 @@
       title: "oneFourth",
       pinned: false,
       isPrivate: true,
-      categoryKey: "ai",
-      categoryLabel: "AI",
+      categoryKey: "vibe-coding",
+      categoryLabel: "Vibe Coding",
       date: "Dec 2026",
       datetime: "2026-12",
       description:
@@ -119,7 +119,7 @@
       cardLinkLabel: null,
       cardLinkUrl: null,
       modal: {
-        status: "AI · Serverless Telegram Bot",
+        status: "Vibe Coding · Serverless Telegram Bot",
         overview:
           "2-way, multi-user career and scholarship discovery bot running 24/7 on Cloudflare Workers and Cloudflare D1 (SQLite), combining scheduled catalog sync, live web search grounding, and Gemini AI.",
         problem:
@@ -148,8 +148,8 @@
       title: "agent-tugas-kampus",
       pinned: false,
       isPrivate: true,
-      categoryKey: "ai",
-      categoryLabel: "AI",
+      categoryKey: "vibe-coding",
+      categoryLabel: "Vibe Coding",
       date: "Dec 2026",
       datetime: "2026-12",
       description: CURATED_OVERRIDES["agent-tugas-kampus"].description,
@@ -157,7 +157,7 @@
       cardLinkUrl: null,
       modal: {
         ...CURATED_OVERRIDES["agent-tugas-kampus"].modal,
-        status: "AI · Telegram Automation Bot",
+        status: "Vibe Coding · Telegram Automation Bot",
         liveUrl: null,
         repoUrl: null,
         repoPlaceholder: "Private repository · Source available on request"
@@ -174,8 +174,8 @@
       title: "Log Cleaner CLI",
       pinned: false,
       isPrivate: false,
-      categoryKey: "mini",
-      categoryLabel: "Mini",
+      categoryKey: "mini-project",
+      categoryLabel: "Mini Project",
       date: "Dec 2026",
       datetime: "2026-12",
       description:
@@ -184,7 +184,7 @@
       cardLinkUrl:
         "https://github.com/Ryan-Ademaputra/Learning/tree/main/Machine-Learning/01-python-fundamentals/proyek-akhir/log_cleaner.py",
       modal: {
-        status: "Mini · Python Data Preprocessing",
+        status: "Mini Project · Python Data Preprocessing",
         overview:
           "Mini-project from Python Fundamentals implementing a structured file-to-file log cleaning pipeline from raw.log to clean.log.",
         problem:
@@ -207,8 +207,8 @@
       title: "Coffee Expense Tracker",
       pinned: false,
       isPrivate: false,
-      categoryKey: "mini",
-      categoryLabel: "Mini",
+      categoryKey: "mini-project",
+      categoryLabel: "Mini Project",
       date: "Dec 2026",
       datetime: "2026-12",
       description:
@@ -217,7 +217,7 @@
       cardLinkUrl:
         "https://github.com/Ryan-Ademaputra/Learning/blob/main/Machine-Learning/01-python-fundamentals/proyek-akhir/kopi_tracker.py",
       modal: {
-        status: "Mini · Python CLI Utility",
+        status: "Mini Project · Python CLI Utility",
         overview:
           "Interactive terminal expense tracker built to practice modular functions, typed lists of dictionaries, exception handling, and formatted currency output.",
         problem:
@@ -240,8 +240,8 @@
       title: "Course Grade Calculator",
       pinned: false,
       isPrivate: false,
-      categoryKey: "mini",
-      categoryLabel: "Mini",
+      categoryKey: "mini-project",
+      categoryLabel: "Mini Project",
       date: "Dec 2026",
       datetime: "2026-12",
       description:
@@ -250,7 +250,7 @@
       cardLinkUrl:
         "https://github.com/Ryan-Ademaputra/Learning/blob/main/Machine-Learning/01-python-fundamentals/proyek-akhir/kalkulator_nilai.py",
       modal: {
-        status: "Mini · Python Fundamentals",
+        status: "Mini Project · Python Fundamentals",
         overview:
           "Mini-project applying validated user input loops, list accumulation, and helper functions to compute average university course scores.",
         problem:
@@ -305,12 +305,12 @@
     return [...privateOnly, ...publicProjects, ...miniOnly];
   }
 
-  /* Smart weighted AI vs. ML vs. Learning vs. Mini repository classifier */
+  /* Smart weighted Vibe Coding vs. Machine Learning vs. Mini Project vs. Learning classifier */
   const EXPLICIT_TOPICS = {
     mini: new Set(["mini", "mini-project", "mini-projects", "small-project", "utility", "cli-tool"]),
     learning: new Set(["learning", "study", "roadmap", "curriculum", "course", "belajar"]),
     ml: new Set(["ml", "machine-learning", "deep-learning", "data-science"]),
-    ai: new Set(["ai", "artificial-intelligence", "ai-agent", "genai", "llm"])
+    vibe: new Set(["vibe-coding", "vibecoding", "ai", "artificial-intelligence", "ai-agent", "genai", "llm"])
   };
 
   const MINI_PATTERNS = [
@@ -332,8 +332,8 @@
     { re: /(^|[^a-z])(model|models|notebook|ipynb|supervised|unsupervised|reinforcement[-_ ]?learning)([^a-z]|$)/i, weight: 2 }
   ];
 
-  const AI_PATTERNS = [
-    { re: /(^|[^a-z])(ai|artificial[-_ ]?intelligence|genai|generative[-_ ]?ai|agentic)([^a-z]|$)/i, weight: 4 },
+  const VIBE_PATTERNS = [
+    { re: /(^|[^a-z])(vibe[-_ ]?coding|vibecoding|ai|artificial[-_ ]?intelligence|genai|generative[-_ ]?ai|agentic)([^a-z]|$)/i, weight: 4 },
     { re: /(^|[^a-z])(llm|llms|gemini|openai|chatgpt|claude|ollama|langchain|langgraph|llamaindex|mcp|rag)([^a-z]|$)/i, weight: 4 },
     { re: /(^|[^a-z])(agent|agents|chatbot|assistant|copilot|prompt|embedding|embeddings|vector[-_ ]?db)([^a-z]|$)/i, weight: 3 },
     { re: /(^|[^a-z])(bot|automation|auto[-_ ]?label|workflow|scraper|antigravity|hermes)([^a-z]|$)/i, weight: 2 }
@@ -357,16 +357,16 @@
 
     // 1. Explicit GitHub topic wins immediately for 100% deterministic control
     if (rawTopics.some((t) => EXPLICIT_TOPICS.mini.has(t))) {
-      return { categoryKey: "mini", categoryLabel: "Mini" };
+      return { categoryKey: "mini-project", categoryLabel: "Mini Project" };
     }
     if (rawTopics.some((t) => EXPLICIT_TOPICS.learning.has(t))) {
       return { categoryKey: "learning", categoryLabel: "Learning" };
     }
     if (rawTopics.some((t) => EXPLICIT_TOPICS.ml.has(t))) {
-      return { categoryKey: "ml", categoryLabel: "ML" };
+      return { categoryKey: "machine-learning", categoryLabel: "Machine Learning" };
     }
-    if (rawTopics.some((t) => EXPLICIT_TOPICS.ai.has(t))) {
-      return { categoryKey: "ai", categoryLabel: "AI" };
+    if (rawTopics.some((t) => EXPLICIT_TOPICS.vibe.has(t))) {
+      return { categoryKey: "vibe-coding", categoryLabel: "Vibe Coding" };
     }
 
     // 2. Weighted multi-signal scoring across topics, name, description, and language
@@ -390,20 +390,20 @@
       scorePatterns(nameText, ML_PATTERNS, 1.8) +
       scorePatterns(descText, ML_PATTERNS, 1.0);
 
-    const aiScore =
-      scorePatterns(topicsText, AI_PATTERNS, 2.0) +
-      scorePatterns(nameText, AI_PATTERNS, 1.8) +
-      scorePatterns(descText, AI_PATTERNS, 1.0);
+    const vibeScore =
+      scorePatterns(topicsText, VIBE_PATTERNS, 2.0) +
+      scorePatterns(nameText, VIBE_PATTERNS, 1.8) +
+      scorePatterns(descText, VIBE_PATTERNS, 1.0);
 
     if (lang === "jupyter notebook") {
       mlScore += 4;
     }
 
     const ranked = [
-      { key: "mini", label: "Mini", score: miniScore },
+      { key: "mini-project", label: "Mini Project", score: miniScore },
       { key: "learning", label: "Learning", score: learningScore },
-      { key: "ml", label: "ML", score: mlScore },
-      { key: "ai", label: "AI", score: aiScore }
+      { key: "machine-learning", label: "Machine Learning", score: mlScore },
+      { key: "vibe-coding", label: "Vibe Coding", score: vibeScore }
     ].sort((a, b) => b.score - a.score);
 
     if (ranked[0].score <= 0) {
@@ -573,8 +573,13 @@
     if (visibleProjects.length === 0) {
       const empty = document.createElement("p");
       empty.className = "feed-empty anim-item";
-      const labelMap = { learning: "Learning", mini: "Mini" };
-      const label = labelMap[activeFilter] || activeFilter.toUpperCase();
+      const labelMap = {
+        "vibe-coding": "Vibe Coding",
+        "machine-learning": "Machine Learning",
+        "mini-project": "Mini Project",
+        learning: "Learning"
+      };
+      const label = labelMap[activeFilter] || activeFilter;
       empty.textContent =
         activeFilter === "all"
           ? "No public repositories found."

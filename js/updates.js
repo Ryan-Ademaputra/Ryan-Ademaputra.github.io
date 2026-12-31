@@ -9,10 +9,12 @@
 
   const GITHUB_USERNAME = "Ryan-Ademaputra";
   const EVENTS_API_URL = `https://api.github.com/users/${GITHUB_USERNAME}/events/public?per_page=20`;
-  const REPOS_API_URL = `https://api.github.com/users/${GITHUB_USERNAME}/repos?sort=pushed&direction=desc&per_page=8`;
-  const CACHE_KEY = "nayr_github_updates_v1";
-  const CACHE_TTL_MS = 10 * 60 * 1000; // 10 minutes
+  const REPOS_API_URL = `https://api.github.com/users/${GITHUB_USERNAME}/repos?sort=pushed&direction=desc&per_page=6&type=owner`;
+  const CACHE_KEY = "nayr_github_updates_v3";
+  const CACHE_TTL_MS = 5 * 60 * 1000; // 5 minutes
   const MAX_ITEMS = 6;
+  const MAX_COMMIT_REPOS = 4;
+  const COMMITS_PER_REPO = 6;
 
   const ARROW_SVG =
     '<svg class="arrow-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true">' +
@@ -24,8 +26,8 @@
     {
       dateIso: "2026-12",
       dateLabel: "Dec 2026",
-      categoryKey: "ai",
-      categoryLabel: "AI",
+      categoryKey: "vibe-coding",
+      categoryLabel: "Vibe Coding",
       title: "Iterating on agent-tugas-kampus automation scripts",
       body: "Refining the Playwright scraping flow, SQLite state tracking, ClickUp synchronization, and Telegram alert pipeline for UNDIP Kulon2 assignments.",
       url: "https://github.com/Ryan-Ademaputra/agent-tugas-kampus"
@@ -44,16 +46,16 @@
   function classifyUpdate(repoName, text) {
     const haystack = `${repoName || ""} ${text || ""}`.toLowerCase();
     if (/(^|[^a-z])(mini|mini[- ]?project|proyek[- ]?kecil|calculator|kalkulator|tracker|cleaner|converter|todo|cli[- ]?tool)([^a-z]|$)/.test(haystack)) {
-      return { categoryKey: "mini", categoryLabel: "Mini" };
+      return { categoryKey: "mini-project", categoryLabel: "Mini Project" };
     }
     if (/(^|[^a-z])(learning|belajar|study|roadmap|curriculum|course|fundamentals)([^a-z]|$)/.test(haystack)) {
       return { categoryKey: "learning", categoryLabel: "Learning" };
     }
     if (/(^|[^a-z])(ml|machine[- ]?learning|deep[- ]?learning|pytorch|tensorflow|sklearn|scikit|kaggle|dataset|regression|classification|neural|cnn|transformer|model|training)([^a-z]|$)/.test(haystack)) {
-      return { categoryKey: "ml", categoryLabel: "ML" };
+      return { categoryKey: "machine-learning", categoryLabel: "Machine Learning" };
     }
-    if (/(^|[^a-z])(ai|llm|gemini|agent|bot|prompt|rag|nlp|vision|antigravity|hermes)([^a-z]|$)/.test(haystack)) {
-      return { categoryKey: "ai", categoryLabel: "AI" };
+    if (/(^|[^a-z])(vibe[- ]?coding|vibecoding|ai|llm|gemini|agent|bot|prompt|rag|nlp|vision|antigravity|hermes)([^a-z]|$)/.test(haystack)) {
+      return { categoryKey: "vibe-coding", categoryLabel: "Vibe Coding" };
     }
     return { categoryKey: null, categoryLabel: null };
   }
@@ -115,7 +117,13 @@
           ? ev.payload.ref.replace("refs/heads/", "")
           : "main";
 
-        const dedupeKey = `push:${repoFull}:${dateLabel}:${latestMsg}`;
+        const headSha = ev.payload && ev.payload.head ? String(ev.payload.head) : "";
+        const commitSha =
+          commits.length > 0 && commits[commits.length - 1].sha
+            ? commits[commits.length - 1].sha
+            : headSha;
+
+        const dedupeKey = `push:${repoFull}:${dateLabel}:${latestMsg || commitSha.slice(0, 7)}`;
         if (seenKeys.has(dedupeKey)) continue;
         seenKeys.add(dedupeKey);
 
@@ -126,9 +134,7 @@
           body: latestMsg
             ? `Pushed ${commitCount || 1} commit${commitCount === 1 ? "" : "s"} to ${branch}: "${latestMsg}".`
             : `Pushed ${commitCount || 1} commit${commitCount === 1 ? "" : "s"} to branch ${branch} in ${repoName}.`,
-          url: commits.length > 0 && commits[commits.length - 1].sha
-            ? `${repoUrl}/commit/${commits[commits.length - 1].sha}`
-            : repoUrl
+          url: commitSha ? `${repoUrl}/commit/${commitSha}` : repoUrl
         };
       } else if (ev.type === "CreateEvent") {
         const refType = ev.payload && ev.payload.ref_type ? ev.payload.ref_type : "repository";
@@ -338,10 +344,118 @@
     }
   }
 
-  async function fetchJson(url) {
-    const response = await fetch(url, {
-      headers: { Accept: "application/vnd.github+json" }
+  function isAutomatedCommit(commitItem, subject) {
+    if (!commitItem || !commitItem.commit) return true;
+    const authorType = commitItem.author && commitItem.author.type;
+    const authorName =
+      (commitItem.commit.author && commitItem.commit.author.name) ||
+      (commitItem.author && commitItem.author.login) ||
+      "";
+    const fullMsg = String(commitItem.commit.message || "");
+
+    if (authorType === "Bot" || /\[bot\]$/i.test(authorName)) return true;
+    if (/\[skip ci\]/i.test(fullMsg)) return true;
+    if (/^Merge (branch|pull request|remote-tracking branch)\b/i.test(subject)) return true;
+    return false;
+  }
+
+  function buildCommitEntry(repo, commitItem) {
+    const rawMsg = String((commitItem.commit && commitItem.commit.message) || "");
+    const lines = rawMsg.split("\n").map((line) => line.trim()).filter(Boolean);
+    const subject = trimSentence(lines[0] || "", 140);
+    if (!subject || isAutomatedCommit(commitItem, subject)) {
+      return null;
+    }
+
+    const isoDate =
+      (commitItem.commit.author && commitItem.commit.author.date) ||
+      (commitItem.commit.committer && commitItem.commit.committer.date) ||
+      repo.pushed_at ||
+      repo.updated_at;
+    const parsedTime = Date.parse(isoDate);
+    const timestampMs = Number.isNaN(parsedTime) ? 0 : parsedTime;
+    const { dateIso, dateLabel } = formatDate(isoDate);
+    const shortSha = commitItem.sha ? String(commitItem.sha).slice(0, 7) : "";
+    const branch = repo.default_branch || "main";
+    const isGenericPlaceholder = /^changed files:?$/i.test(subject);
+
+    const body = isGenericPlaceholder
+      ? `Updated files in ${repo.name} (${branch}${shortSha ? ` · ${shortSha}` : ""}).`
+      : `Committed to ${branch}${shortSha ? ` (${shortSha})` : ""}: "${subject}".`;
+
+    const cat = classifyUpdate(repo.name, `${subject} ${repo.description || ""}`);
+    const repoUrl = repo.html_url || `https://github.com/${GITHUB_USERNAME}/${repo.name}`;
+
+    return {
+      timestampMs,
+      dedupeKey: `${repo.name}:${dateLabel}:${subject.toLowerCase()}`,
+      dateIso,
+      dateLabel,
+      categoryKey: cat.categoryKey,
+      categoryLabel: cat.categoryLabel,
+      title: `Updated ${repo.name}`,
+      body,
+      url: commitItem.html_url || (commitItem.sha ? `${repoUrl}/commit/${commitItem.sha}` : repoUrl)
+    };
+  }
+
+  async function fetchRecentRepoCommits(repos, forceRefresh) {
+    if (!Array.isArray(repos)) return [];
+
+    const activeRepos = repos
+      .filter((repo) => repo && !repo.fork && !repo.private && repo.name)
+      .slice(0, MAX_COMMIT_REPOS);
+
+    if (activeRepos.length === 0) return [];
+
+    const results = await Promise.allSettled(
+      activeRepos.map(async (repo) => {
+        const commitsUrl = `https://api.github.com/repos/${GITHUB_USERNAME}/${encodeURIComponent(
+          repo.name
+        )}/commits?per_page=${COMMITS_PER_REPO}`;
+        const commits = await fetchJson(commitsUrl, forceRefresh);
+        if (!Array.isArray(commits)) return [];
+        return commits.map((c) => buildCommitEntry(repo, c)).filter(Boolean);
+      })
+    );
+
+    const collected = [];
+    results.forEach((res) => {
+      if (res.status === "fulfilled" && Array.isArray(res.value)) {
+        collected.push(...res.value);
+      }
     });
+
+    collected.sort((a, b) => b.timestampMs - a.timestampMs);
+
+    const seen = new Set();
+    const items = [];
+    for (const entry of collected) {
+      if (items.length >= MAX_ITEMS) break;
+      if (seen.has(entry.dedupeKey)) continue;
+      seen.add(entry.dedupeKey);
+      items.push({
+        dateIso: entry.dateIso,
+        dateLabel: entry.dateLabel,
+        categoryKey: entry.categoryKey,
+        categoryLabel: entry.categoryLabel,
+        title: entry.title,
+        body: entry.body,
+        url: entry.url
+      });
+    }
+
+    return items;
+  }
+
+  async function fetchJson(url, forceRefresh) {
+    const options = {
+      headers: { Accept: "application/vnd.github+json" }
+    };
+    if (forceRefresh) {
+      options.cache = "no-store";
+    }
+    const response = await fetch(url, options);
     if (!response.ok) {
       throw new Error(`HTTP ${response.status}`);
     }
@@ -369,12 +483,31 @@
     }
 
     try {
-      const events = await fetchJson(EVENTS_API_URL);
-      let items = parseGitHubEvents(events);
+      let items = [];
       let sourceLabel = `Auto-synced from GitHub (@${GITHUB_USERNAME})`;
+      let repos = [];
 
+      // Primary: fetch live commits directly from recently pushed public repos
+      // (avoids GitHub /events/public delays and missing PushEvent commit payloads)
+      try {
+        repos = await fetchJson(REPOS_API_URL, forceRefresh);
+        items = await fetchRecentRepoCommits(repos, forceRefresh);
+      } catch (_) {
+        // Fall through to Events API fallback
+      }
+
+      // Secondary fallback: public Events API
       if (items.length === 0) {
-        const repos = await fetchJson(REPOS_API_URL);
+        try {
+          const events = await fetchJson(EVENTS_API_URL, forceRefresh);
+          items = parseGitHubEvents(events);
+        } catch (_) {
+          // Fall through to repository summary fallback
+        }
+      }
+
+      // Tertiary fallback: repository push metadata
+      if (items.length === 0 && repos.length > 0) {
         items = parseGitHubRepos(repos);
         sourceLabel = `Auto-synced from GitHub repositories (@${GITHUB_USERNAME})`;
       }
@@ -385,7 +518,7 @@
       } else {
         renderUpdates(
           FALLBACK_UPDATES,
-          "No recent public GitHub events found · showing local baseline updates"
+          "No recent public GitHub activity found · showing local baseline updates"
         );
       }
     } catch (_) {
