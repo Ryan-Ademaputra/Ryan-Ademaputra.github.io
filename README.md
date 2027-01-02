@@ -53,7 +53,7 @@ You can also open `index.html` directly in a browser (all paths are relative and
 
 ## Contact & Theme Controls
 
-- **Direct contact** in `index.html`: GitHub (`@Ryan-Ademaputra`), Email (`ademaputraryan@gmail.com`), Instagram (`@ademaputraryan`), and LinkedIn (`linkedin.com/in/username` — replace with your actual LinkedIn profile URL before deploying), plus site ownership credit below.
+- **Direct contact** in `index.html`: GitHub (`@Ryan-Ademaputra`), Email (`ademaputraryan@gmail.com`), Instagram (`@ryanademaputra`), and LinkedIn (`linkedin.com/in/ryanademaputra`), plus site ownership credit below.
 - **Dark / Light Mode toggle** in the top header bar switches between `#09090B` dark monochrome and `#FFFFFF` light monochrome, persisted in `localStorage`.
 
 ## Automatic GitHub Sync (Projects & Updates)
