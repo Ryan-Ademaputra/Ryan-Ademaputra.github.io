@@ -54,14 +54,24 @@
     '<path d="M6.5 9.5L2.5 13.5"/>' +
     "</svg>";
 
+  /* AUTO-LEARNING-META:START */
+  const AUTO_LEARNING_META = {
+    "completedCount": 1,
+    "totalCount": 15,
+    "activeModule": "02-core-data-structures",
+    "status": "Learning · 1/15 Modules Completed",
+    "description": "Study 2 hours every day with predetermined goals. Progress: 1/15 modules completed (active: Core Data Structures)."
+  };
+/* AUTO-LEARNING-META:END */
+
   /* Verified rich detail overrides for known repositories */
   const CURATED_OVERRIDES = {
     learning: {
       categoryKey: "learning",
       categoryLabel: "Learning",
-      description: "Study 2 hours every day with predetermined goals.",
+      description: AUTO_LEARNING_META.description,
       modal: {
-        status: "Learning · Structured Curriculum",
+        status: AUTO_LEARNING_META.status,
         overview:
           "Structured daily study repository covering Python fundamentals through Machine Learning, NLP, Computer Vision, Generative AI, and MLOps.",
         problem:
@@ -165,12 +175,12 @@
     }
   ];
 
-  /* Mini-projects inside Learning/Machine-Learning/01-python-fundamentals/proyek-akhir */
+  /* Mini-projects inside Learning/Machine-Learning/01-python-fundamentals/06-proyek-akhir */
   const LEARNING_MINI_PROJECTS = [
     {
       id: "log-cleaner-cli",
       repoName: "Learning",
-      defaultExplorerPath: "Machine-Learning/01-python-fundamentals/proyek-akhir/log_cleaner.py",
+      defaultExplorerPath: "Machine-Learning/01-python-fundamentals/06-proyek-akhir/log_cleaner",
       title: "Log Cleaner CLI",
       pinned: false,
       isPrivate: false,
@@ -182,7 +192,7 @@
         "Python log preprocessing pipeline that reads raw logs, validates timestamp and severity formats (INFO/WARN/ERROR), removes duplicates, and exports clean logs.",
       cardLinkLabel: "GitHub",
       cardLinkUrl:
-        "https://github.com/Ryan-Ademaputra/Learning/tree/main/Machine-Learning/01-python-fundamentals/proyek-akhir/log_cleaner.py",
+        "https://github.com/Ryan-Ademaputra/Learning/tree/main/Machine-Learning/01-python-fundamentals/06-proyek-akhir/log_cleaner",
       modal: {
         status: "Mini Project · Python Data Preprocessing",
         overview:
@@ -192,18 +202,18 @@
         solution:
           "Chains five focused Python functions: file ingestion with FileNotFoundError handling, whitespace stripping, 3-part pipe-delimited format and level validation, order-preserving set deduplication, and clean file output.",
         architecture:
-          "Single-module pipeline (log_cleaner_mini.py) using pathlib.Path and Python standard library sets/lists inside Learning/Machine-Learning/01-python-fundamentals/proyek-akhir/log_cleaner.py.",
+          "Single-module pipeline (log_cleaner_mini.py) using pathlib.Path and Python standard library sets/lists inside Learning/Machine-Learning/01-python-fundamentals/06-proyek-akhir/log_cleaner.",
         technologies: ["Python", "pathlib", "Data Cleaning", "CLI"],
         liveUrl: null,
         repoUrl:
-          "https://github.com/Ryan-Ademaputra/Learning/tree/main/Machine-Learning/01-python-fundamentals/proyek-akhir/log_cleaner.py",
+          "https://github.com/Ryan-Ademaputra/Learning/tree/main/Machine-Learning/01-python-fundamentals/06-proyek-akhir/log_cleaner",
         repoPlaceholder: null
       }
     },
     {
       id: "coffee-expense-tracker",
       repoName: "Learning",
-      defaultExplorerPath: "Machine-Learning/01-python-fundamentals/proyek-akhir",
+      defaultExplorerPath: "Machine-Learning/01-python-fundamentals/06-proyek-akhir",
       title: "Coffee Expense Tracker",
       pinned: false,
       isPrivate: false,
@@ -215,7 +225,7 @@
         "Interactive Python CLI utility for recording itemized coffee purchases with integer input validation, formatted IDR totals, and average spend calculation.",
       cardLinkLabel: "GitHub",
       cardLinkUrl:
-        "https://github.com/Ryan-Ademaputra/Learning/blob/main/Machine-Learning/01-python-fundamentals/proyek-akhir/kopi_tracker.py",
+        "https://github.com/Ryan-Ademaputra/Learning/blob/main/Machine-Learning/01-python-fundamentals/06-proyek-akhir/kopi_tracker.py",
       modal: {
         status: "Mini Project · Python CLI Utility",
         overview:
@@ -225,18 +235,18 @@
         solution:
           "Separates item collection (kumpulan_item), aggregation (hitung_total), and averaging (hitung_rata_rata) with try/except ValueError validation and comma-formatted Rupiah output.",
         architecture:
-          "Modular typed Python script (kopi_tracker.py) with standard __main__ entry point inside Learning/Machine-Learning/01-python-fundamentals/proyek-akhir.",
+          "Modular typed Python script (kopi_tracker.py) with standard __main__ entry point inside Learning/Machine-Learning/01-python-fundamentals/06-proyek-akhir.",
         technologies: ["Python", "Type Hints", "CLI"],
         liveUrl: null,
         repoUrl:
-          "https://github.com/Ryan-Ademaputra/Learning/blob/main/Machine-Learning/01-python-fundamentals/proyek-akhir/kopi_tracker.py",
+          "https://github.com/Ryan-Ademaputra/Learning/blob/main/Machine-Learning/01-python-fundamentals/06-proyek-akhir/kopi_tracker.py",
         repoPlaceholder: null
       }
     },
     {
       id: "course-grade-calculator",
       repoName: "Learning",
-      defaultExplorerPath: "Machine-Learning/01-python-fundamentals/proyek-akhir",
+      defaultExplorerPath: "Machine-Learning/01-python-fundamentals/06-proyek-akhir",
       title: "Course Grade Calculator",
       pinned: false,
       isPrivate: false,
@@ -248,7 +258,7 @@
         "Interactive Python CLI calculator that validates course counts and numeric grades using try/except loops and computes formatted average scores.",
       cardLinkLabel: "GitHub",
       cardLinkUrl:
-        "https://github.com/Ryan-Ademaputra/Learning/blob/main/Machine-Learning/01-python-fundamentals/proyek-akhir/kalkulator_nilai.py",
+        "https://github.com/Ryan-Ademaputra/Learning/blob/main/Machine-Learning/01-python-fundamentals/06-proyek-akhir/kalkulator_nilai.py",
       modal: {
         status: "Mini Project · Python Fundamentals",
         overview:
@@ -258,20 +268,25 @@
         solution:
           "Wraps course count and score prompts in guarded try/except ValueError loops, stores scores in a list, and computes safe averages with formatted f-string output.",
         architecture:
-          "Standalone Python CLI script (kalkulator_nilai.py) located in Learning/Machine-Learning/01-python-fundamentals/proyek-akhir.",
+          "Standalone Python CLI script (kalkulator_nilai.py) located in Learning/Machine-Learning/01-python-fundamentals/06-proyek-akhir.",
         technologies: ["Python", "Exception Handling", "CLI"],
         liveUrl: null,
         repoUrl:
-          "https://github.com/Ryan-Ademaputra/Learning/blob/main/Machine-Learning/01-python-fundamentals/proyek-akhir/kalkulator_nilai.py",
+          "https://github.com/Ryan-Ademaputra/Learning/blob/main/Machine-Learning/01-python-fundamentals/06-proyek-akhir/kalkulator_nilai.py",
         repoPlaceholder: null
       }
     }
   ];
 
+  /* AUTO-MINI-PROJECTS:START */
+  const AUTO_DISCOVERED_MINI_PROJECTS = [];
+/* AUTO-MINI-PROJECTS:END */
+
   /* Local baseline used immediately before fetch completes or when offline/rate-limited */
   const FALLBACK_PROJECTS = [
     ...FEATURED_PRIVATE_PROJECTS,
     ...LEARNING_MINI_PROJECTS,
+    ...AUTO_DISCOVERED_MINI_PROJECTS,
     {
       id: "learning",
       repoName: "Learning",
@@ -299,7 +314,7 @@
     const privateOnly = FEATURED_PRIVATE_PROJECTS.filter(
       (p) => !publicIds.has(p.id.toLowerCase())
     );
-    const miniOnly = LEARNING_MINI_PROJECTS.filter(
+    const miniOnly = [...LEARNING_MINI_PROJECTS, ...AUTO_DISCOVERED_MINI_PROJECTS].filter(
       (p) => !publicIds.has(p.id.toLowerCase())
     );
     return [...privateOnly, ...publicProjects, ...miniOnly];
